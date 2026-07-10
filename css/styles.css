@@ -1,0 +1,943 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #FF6B6B;
+    --secondary-color: #4ECDC4;
+    --dark-bg: #1A1A1A;
+    --light-bg: #F8F9FA;
+    --text-dark: #2D3436;
+    --text-light: #636E72;
+    --border-color: #E0E0E0;
+    --success-color: #27AE60;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: #FFFFFF;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation */
+.navbar {
+    background: #FFFFFF;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #FFFFFF;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.hero-content {
+    animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    opacity: 0.95;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+    line-height: 1.8;
+}
+
+.hero-cta {
+    margin: 2rem 0;
+}
+
+.trust-badge {
+    font-size: 0.95rem;
+    margin-top: 1rem;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.hero-note {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-top: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    border-left: 4px solid #FFFFFF;
+}
+
+/* Buttons */
+.btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.btn-primary:hover {
+    background: #FF5252;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+}
+
+.btn-large {
+    padding: 16px 48px;
+    font-size: 1.1rem;
+}
+
+.btn-final {
+    margin: 0 auto;
+    display: block;
+}
+
+/* Problem Section */
+.problem {
+    padding: 80px 0;
+    background: var(--light-bg);
+}
+
+.problem h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.problem-intro {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 3rem;
+}
+
+.problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.problem-item {
+    text-align: center;
+    padding: 2rem;
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.problem-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.problem-item h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.problem-conclusion {
+    text-align: center;
+    font-size: 1.1rem;
+    margin: 3rem 0;
+    font-style: italic;
+    color: var(--text-light);
+}
+
+.problem-solution {
+    background: #FFFFFF;
+    padding: 2.5rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--primary-color);
+    margin: 3rem 0;
+}
+
+.problem-solution h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.problem-solution p {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.8;
+}
+
+/* About Guide Section */
+.about-guide {
+    padding: 80px 0;
+    text-align: center;
+}
+
+.about-guide h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.guide-intro {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.guide-description {
+    max-width: 700px;
+    margin: 0 auto 3rem;
+}
+
+.guide-description p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+}
+
+.cta-container {
+    margin: 2rem 0;
+}
+
+/* Benefits Section */
+.benefits {
+    padding: 80px 0;
+    background: var(--light-bg);
+}
+
+.benefits h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 3rem;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.benefit-item {
+    background: #FFFFFF;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.benefit-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.benefit-icon {
+    font-size: 1.5rem;
+    color: var(--success-color);
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.benefit-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.benefit-item p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Bonus Section */
+.bonus {
+    padding: 80px 0;
+}
+
+.bonus h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.bonus-intro {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.bonus-highlight {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 3rem;
+}
+
+.bonus-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+}
+
+.bonus-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--light-bg);
+    border-radius: 8px;
+}
+
+.bonus-icon {
+    font-size: 1.5rem;
+    color: var(--success-color);
+    flex-shrink: 0;
+}
+
+.bonus-item p {
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.bonus-note {
+    text-align: center;
+    font-size: 1rem;
+    color: var(--text-light);
+    font-style: italic;
+}
+
+/* Why Matters Section */
+.why-matters {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #FFFFFF;
+}
+
+.why-matters h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.comparison {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.comparison-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 250px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.comparison-item.highlight {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--secondary-color);
+}
+
+.comparison-item h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.comparison-item p {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.comparison-desc {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.comparison-divider {
+    font-size: 1.5rem;
+    font-weight: 800;
+    opacity: 0.7;
+}
+
+.comparison-conclusion {
+    text-align: center;
+    font-size: 1.1rem;
+    margin: 3rem 0 1rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.comparison-cta {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 2rem;
+    font-weight: 600;
+}
+
+/* Why Price Section */
+.why-price {
+    padding: 80px 0;
+    background: var(--light-bg);
+}
+
+.why-price h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.price-reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.reason {
+    background: #FFFFFF;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.reason h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.reason p {
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+/* Who For Section */
+.who-for {
+    padding: 80px 0;
+}
+
+.who-for h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.who-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.who-item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #FFFFFF;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* What Different Section */
+.what-different {
+    padding: 80px 0;
+    background: var(--light-bg);
+}
+
+.what-different h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.comparison-large {
+    display: flex;
+    gap: 2rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+}
+
+.comparison-side {
+    flex: 1;
+    min-width: 300px;
+    background: #FFFFFF;
+    padding: 2.5rem;
+    border-radius: 8px;
+    border-left: 5px solid #CCCCCC;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.comparison-side.highlight {
+    border-left-color: var(--primary-color);
+    background: rgba(255, 107, 107, 0.05);
+}
+
+.comparison-side h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.comparison-side p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.result-icon {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+}
+
+.result-text {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.finish-text {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-top: 3rem;
+    font-weight: 600;
+}
+
+/* What Receive Section */
+.what-receive {
+    padding: 80px 0;
+}
+
+.what-receive h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.receive-items {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+}
+
+.receive-item {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #FFFFFF;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    flex: 1;
+    min-width: 180px;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.receive-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.receive-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.receive-item p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.receive-plus {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-light);
+    padding: 0 1rem;
+}
+
+.investment-box {
+    background: var(--light-bg);
+    padding: 3rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 500px;
+    margin: 3rem auto;
+    border: 2px solid var(--primary-color);
+}
+
+.investment-box h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+}
+
+.price-tag {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin: 1rem 0;
+}
+
+.investment-benefits {
+    list-style: none;
+    margin: 2rem 0;
+}
+
+.investment-benefits li {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+    color: var(--text-dark);
+}
+
+/* Guarantee Section */
+.guarantee {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.guarantee h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.guarantee-content {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 2;
+}
+
+.guarantee-content p {
+    margin-bottom: 1rem;
+}
+
+/* FAQ Section */
+.faq {
+    padding: 80px 0;
+    background: var(--light-bg);
+}
+
+.faq h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.faq-items {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: #FFFFFF;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 1.5rem;
+    background: #FFFFFF;
+    border: none;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+
+.faq-question:hover {
+    background: var(--light-bg);
+}
+
+.faq-toggle {
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.faq-item.open .faq-toggle {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: var(--light-bg);
+}
+
+.faq-item.open .faq-answer {
+    max-height: 500px;
+}
+
+.faq-answer p {
+    padding: 1rem 1.5rem;
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+/* Final CTA Section */
+.final-cta {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.final-cta h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.final-intro {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+.final-message {
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+    font-size: 1.1rem;
+    line-height: 1.9;
+}
+
+.final-message p {
+    margin-bottom: 1rem;
+}
+
+.final-guarantee {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* Footer */
+.footer {
+    background: var(--text-dark);
+    color: #FFFFFF;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.footer-content p {
+    margin: 0.5rem 0;
+    opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .problem h2,
+    .benefits h2,
+    .about-guide h2,
+    .bonus h2,
+    .why-matters h2,
+    .why-price h2,
+    .who-for h2,
+    .what-different h2,
+    .what-receive h2,
+    .guarantee h2,
+    .faq h2,
+    .final-cta h2 {
+        font-size: 2rem;
+    }
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .problem,
+    .benefits,
+    .about-guide,
+    .bonus,
+    .why-matters,
+    .why-price,
+    .who-for,
+    .what-different,
+    .what-receive,
+    .guarantee,
+    .faq,
+    .final-cta {
+        padding: 50px 0;
+    }
+
+    .comparison {
+        flex-direction: column;
+    }
+
+    .receive-items {
+        flex-direction: column;
+    }
+
+    .receive-plus {
+        display: none;
+    }
+
+    .comparison-large {
+        flex-direction: column;
+    }
+
+    .investment-box {
+        margin: 2rem auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        font-size: 0.95rem;
+    }
+
+    .btn-large {
+        padding: 14px 32px;
+        font-size: 1rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .problem h2,
+    .benefits h2,
+    .about-guide h2,
+    .bonus h2,
+    .why-matters h2,
+    .why-price h2,
+    .who-for h2,
+    .what-different h2,
+    .what-receive h2,
+    .guarantee h2,
+    .faq h2,
+    .final-cta h2 {
+        font-size: 1.7rem;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+}
